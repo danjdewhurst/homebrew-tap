@@ -12,13 +12,22 @@ Use `jot-cli` or `j`. Homebrew Core's `jot` is a separate project.
 
 ### Upgrade from this tap's old `jot` formula
 
-If you installed `danjdewhurst/tap/jot` 0.1.0, update the tap and upgrade the formula before you switch commands.
+If you installed `danjdewhurst/tap/jot` 0.1.0, run `brew update` first.
+
+The separate 0.5.0 cask now has the name `danjdewhurst/tap/jot-cli-legacy`. The cask and current formula both provide `jot-cli` and `j`. If you installed both the old formula and the cask, check `brew list --cask --full-name` and remove the cask before you upgrade the formula.
 
 ```bash
-brew update
-brew upgrade --formula danjdewhurst/tap/jot-cli
+# Only if the legacy cask is installed and you want to switch to the formula
+brew uninstall --cask danjdewhurst/tap/jot-cli-legacy
 ```
 
-Homebrew can retain `jot` as a compatibility link after migration. This can block a later install of `homebrew/core/jot`.
+Upgrade the old formula and check the new command.
 
-The separate 0.5.0 cask now has the name `danjdewhurst/tap/jot-cli-legacy`. It still provides `jot-cli` and `j`.
+```bash
+brew upgrade --formula danjdewhurst/tap/jot-cli
+jot-cli version
+```
+
+If you already upgraded and the cask blocked the links, uninstall the cask as above, then run `brew link --formula danjdewhurst/tap/jot-cli`.
+
+Homebrew can retain `jot` as a compatibility link after migration. This can block a later install of `homebrew/core/jot`.
