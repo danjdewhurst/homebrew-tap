@@ -6,28 +6,28 @@
 class StorySkills < Formula
   desc "Companion CLI for Story Skills: validate, check, and build markdown story projects"
   homepage "https://github.com/danjdewhurst/story-skills"
-  version "0.27.0"
+  version "0.28.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/danjdewhurst/story-skills/releases/download/v0.27.0/story-skills_0.27.0_darwin_arm64.tar.gz"
-      sha256 "d13e5603f20d6c5cd8072b97cb9899ff2a39f4e8c195678d9f93e1e0fb42b995"
+      url "https://github.com/danjdewhurst/story-skills/releases/download/v0.28.0/story-skills_0.28.0_darwin_arm64.tar.gz"
+      sha256 "33d91820e31ad9540b81c301704ae9ac649766c6d561b0194d53317aa14158f2"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/danjdewhurst/story-skills/releases/download/v0.27.0/story-skills_0.27.0_darwin_x64.tar.gz"
-      sha256 "194821cb735a0bcf2a93eaad1c5bd03214716575aeee153027dc8562004ba9a5"
+      url "https://github.com/danjdewhurst/story-skills/releases/download/v0.28.0/story-skills_0.28.0_darwin_x64.tar.gz"
+      sha256 "5be160e5a1c08501c4be21a9082f4fc9c0ad19cb6d8563040b07aca52f8f6e4e"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/danjdewhurst/story-skills/releases/download/v0.27.0/story-skills_0.27.0_linux_arm64.tar.gz"
-      sha256 "d29520facd257a90e5cb89c68bb2b4fcd8512dbef81ccb82e1e28b8b35b290a2"
+      url "https://github.com/danjdewhurst/story-skills/releases/download/v0.28.0/story-skills_0.28.0_linux_arm64.tar.gz"
+      sha256 "6ebd10bcfa142d7f89713cacfd8f411e74dd1d3b47aa086f7466b43b67c0dcb6"
     end
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/danjdewhurst/story-skills/releases/download/v0.27.0/story-skills_0.27.0_linux_x64.tar.gz"
-      sha256 "6a3e46d6169f3ecc013558628f6e8f48541dffca03e87278e82fd95e2e8fc5b9"
+      url "https://github.com/danjdewhurst/story-skills/releases/download/v0.28.0/story-skills_0.28.0_linux_x64.tar.gz"
+      sha256 "53a44cbdb0ba6946fbd9eb40a04d85cfdcd139e0d8f6ebd1618e610f79879973"
     end
   end
 
@@ -36,6 +36,6 @@ class StorySkills < Formula
   end
 
   test do
-    assert_equal "0.27.0", shell_output("#{bin}/story --version").strip
+    assert_equal "0.28.0", shell_output("#{bin}/story --version").strip
   end
 end
